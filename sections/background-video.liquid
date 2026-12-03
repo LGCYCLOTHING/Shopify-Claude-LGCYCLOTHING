@@ -219,15 +219,19 @@
   @media (min-width: 769px) {
     #shopify-section-{{ section.id }} .videoBox {
       background-image: url('https://cdn.shopify.com/s/files/1/0688/4537/1578/files/1202_3.jpg?v=1796265819') !important;
-      background-position: center center !important;
-      /* The desktop photo is 16:9. Never let the hero be shorter than 16:9
-         (56.25vw), otherwise a normal browser window (tabs/bookmarks bar eat
-         height) is wider than 16:9 and `cover` crops the top and bottom of the
-         photo. On wide windows the hero is therefore taller than the screen;
-         on tall/narrow windows it stays a plain 100vh. TO REVERT: delete these
-         three lines and the hero goes back to exactly one window tall. */
-      height: max(100vh, 56.25vw) !important;
-      min-height: max(100vh, 56.25vw) !important;
+      background-position: center bottom !important;
+      /* The desktop photo is 16:9. Keep the hero close to 16:9 (56.25vw) so a
+         normal browser window (tabs/bookmarks bar eat height) doesn't crop the
+         photo much; on wide windows the hero is therefore taller than the
+         screen. It is trimmed by 60px, all taken off the TOP of the photo
+         (position: bottom), so the hanger print sits 60px higher and more of it
+         shows without scrolling. Raise 60px for more of the hanger, lower it
+         for more headroom above the hair. On tall/narrow windows it stays a
+         plain 100vh. TO REVERT to a plain one-window-tall hero: delete the
+         height / min-height / max-height lines and set background-position
+         back to center center. */
+      height: max(100vh, 56.25vw - 60px) !important;
+      min-height: max(100vh, 56.25vw - 60px) !important;
       max-height: none !important;
     }
   }
