@@ -220,6 +220,15 @@
     #shopify-section-{{ section.id }} .videoBox {
       background-image: url('https://cdn.shopify.com/s/files/1/0688/4537/1578/files/1202.jpg?v=1796263804') !important;
       background-position: center center !important;
+      /* The desktop photo is 16:9. Never let the hero be shorter than 16:9
+         (56.25vw), otherwise a normal browser window (tabs/bookmarks bar eat
+         height) is wider than 16:9 and `cover` crops the top and bottom of the
+         photo. On wide windows the hero is therefore taller than the screen;
+         on tall/narrow windows it stays a plain 100vh. TO REVERT: delete these
+         three lines and the hero goes back to exactly one window tall. */
+      height: max(100vh, 56.25vw) !important;
+      min-height: max(100vh, 56.25vw) !important;
+      max-height: none !important;
     }
   }
 </style>
